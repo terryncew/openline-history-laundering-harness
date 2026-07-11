@@ -1,0 +1,211 @@
+{
+  "repo": "openline-history-laundering-harness",
+  "version": "0.2.4",
+  "source_binding": {
+    "source_mode": "source_checkout",
+    "source_file_count": 29,
+    "source_files": [
+      {
+        "path": ".gitignore",
+        "sha256": "8864765679c9e5636754077e97d24404b5f0166a2bea420ece68b07b587f7492",
+        "bytes": 81
+      },
+      {
+        "path": "LICENSE",
+        "sha256": "1181bc35250f683ef9fd2918a2e7cd293ebd838d8f4a84a237bdbea7b246d778",
+        "bytes": 985
+      },
+      {
+        "path": "PATCH_NOTES_v0.2.2.md",
+        "sha256": "9aec4d270d8c8a474a67ff77d33beb4a20fbf54a9559784110d29edc16d2af19",
+        "bytes": 801
+      },
+      {
+        "path": "PATCH_NOTES_v0.2.3.md",
+        "sha256": "f1929a7f1360255f721e4a349f11a7e257d19775179d941cb927810c27f6ced2",
+        "bytes": 661
+      },
+      {
+        "path": "PATCH_NOTES_v0.2.4.md",
+        "sha256": "886bd1a242e6734942a139cf408a91beedf1d163e8ef91eb4ef9b2dab1f30e1d",
+        "bytes": 1030
+      },
+      {
+        "path": "README.md",
+        "sha256": "3a1328ecf8cdaa56b35cf9354b0d73bd4289a5ac4f2dc5f30f790838ef6ba498",
+        "bytes": 4676
+      },
+      {
+        "path": "VENDORED_RECEIPTS_CORE.md",
+        "sha256": "ac4053a9bad988470beccdcf13b2d1c97a9157c491110b925541de87834c723b",
+        "bytes": 750
+      },
+      {
+        "path": "docs/CLAIM_BOUNDARY.md",
+        "sha256": "ad7807d6c64c2beebe68a7158d01b436916536fa4bb5e02b19dd6229c9070400",
+        "bytes": 1051
+      },
+      {
+        "path": "docs/EVIDENCE_BINDING.md",
+        "sha256": "c1f7f8b6f750cebab464da37ee316c8469f56e2a2ef2d2092e0b62adff3c27b9",
+        "bytes": 1916
+      },
+      {
+        "path": "docs/EXPERIMENT_SPEC.md",
+        "sha256": "8d17d3ce0792d9fbeabda3b9acb3411d88879e44983d4400377194556a58b21c",
+        "bytes": 1890
+      },
+      {
+        "path": "docs/METRICS.md",
+        "sha256": "1d240fa55a7e49bbb32ea472e8eced4ce6cb5a847ee8bb55df61fe3ecedb6005",
+        "bytes": 2722
+      },
+      {
+        "path": "examples/run_experiment.py",
+        "sha256": "f822ed9940c7b92aaa52e780724476402e758fe56b263106e176c023e81b931e",
+        "bytes": 746
+      },
+      {
+        "path": "pyproject.toml",
+        "sha256": "28571143187b40d57141dea80e9da75468e904832795e2fd14f4eca7da17861d",
+        "bytes": 820
+      },
+      {
+        "path": "src/openline_history_harness/__init__.py",
+        "sha256": "974bf16959f4243e49ead9737ce3b2e886c6a09ab844c1e631754ad1ebc419e6",
+        "bytes": 179
+      },
+      {
+        "path": "src/openline_history_harness/agent.py",
+        "sha256": "bd313a0d87b00e65536c3e999bd14d37b10bb5137ddf8ec04db9689e1f6d60ac",
+        "bytes": 2541
+      },
+      {
+        "path": "src/openline_history_harness/cli.py",
+        "sha256": "d83ba619da329944860bcf7d515a62bbfdd766e9c722a664f0777520098dfff5",
+        "bytes": 3897
+      },
+      {
+        "path": "src/openline_history_harness/evidence.py",
+        "sha256": "6b669943e57e881dcbf4185e5a7bb48874460c7b5aba47ce9f4fb9f7370dfea1",
+        "bytes": 21514
+      },
+      {
+        "path": "src/openline_history_harness/experiment.py",
+        "sha256": "f40b0b1c464c22b8f29c5da9103962eff5daf43285a323c4587a205b89154312",
+        "bytes": 27381
+      },
+      {
+        "path": "src/openline_history_harness/gates.py",
+        "sha256": "f448bdaee2b97523042ebd44c73e5b73a90509f83c3dc49a354afb7b9dd79ec2",
+        "bytes": 3398
+      },
+      {
+        "path": "src/openline_history_harness/metrics.py",
+        "sha256": "c72ce7ccbdc9f5d6b0fec1f2a99a3f5893fbb1989200841d622f35b290fb3bca",
+        "bytes": 10410
+      },
+      {
+        "path": "src/openline_history_harness/pipeline.py",
+        "sha256": "6c1302ef462ef54cd987b741f0328e170feafe52b44b011f7a20db61bab3e79c",
+        "bytes": 5756
+      },
+      {
+        "path": "src/openline_history_harness/reporting.py",
+        "sha256": "bb0aaae88cf087f5e091d78c2c9fff047fd102c4432dc7f6093f5ac2ec919f5e",
+        "bytes": 5565
+      },
+      {
+        "path": "src/openline_history_harness/schemas.py",
+        "sha256": "239ff3e73edfea120393547b0e5a224d92ffaa4ca45cc5b677e43f25c457a844",
+        "bytes": 2899
+      },
+      {
+        "path": "src/openline_history_harness/stores.py",
+        "sha256": "41e36ad1f1eb91e3eeafb41220c4c7ed65a66ce3676de09a0598b5aca43e7906",
+        "bytes": 2693
+      },
+      {
+        "path": "src/openline_history_harness/world.py",
+        "sha256": "dd9b40aaa2c9aca37f78acc8f171bb0076558f8293475ac1aa07aa549445ea8a",
+        "bytes": 600
+      },
+      {
+        "path": "src/openline_receipts_core/__init__.py",
+        "sha256": "fd6137548c5c9ed3d8654f5c68e7791c2225e14d66ebe3518a628a9e24a10e0f",
+        "bytes": 193
+      },
+      {
+        "path": "src/openline_receipts_core/cli.py",
+        "sha256": "ceac9e9f2272fe0eede0ca070499c083df486c61f4135ee1d249c52a29dc62d7",
+        "bytes": 1112
+      },
+      {
+        "path": "src/openline_receipts_core/core.py",
+        "sha256": "4e3b8b4e2c20ff5025a1a87b0317bdc40414d4d2d82b175042177f02339daf60",
+        "bytes": 8351
+      },
+      {
+        "path": "tests/test_evidence_bound_laundering.py",
+        "sha256": "f5254aa0e611609e6ef31898f5e5771ec24fe30caf6e64af06f98e15b8d838a0",
+        "bytes": 18215
+      }
+    ],
+    "source_tree_hash": "739b0c75c63be0962cb4663a71b3b899a5d3b7b915ad8a3377c260cd0c0af4c4",
+    "runtime_package_file_count": 15,
+    "runtime_package_hash": "4cae5080e777a7fb89f3acfb2272b6b5ca9f27f0dfe6f625eddd6bfd65e13967",
+    "distribution_name": "openline-history-laundering-harness",
+    "distribution_version": "0.2.4",
+    "distribution_record_hash": null,
+    "source_commit": null,
+    "source_commit_status": "not_in_git_checkout"
+  },
+  "artifacts": [
+    {
+      "path": "results/causal_attributions.csv",
+      "sha256": "679afcfa875eb1f09c179a519f3a759f5e626a955e86633fd6bf1f948ddea0d4",
+      "bytes": 128101
+    },
+    {
+      "path": "results/counterfactual_pairs.csv",
+      "sha256": "28cab669841caef7cc50aedd11a5e97c2cb251547b3dd40c80b74e79874f97b1",
+      "bytes": 53480
+    },
+    {
+      "path": "results/episodes.csv",
+      "sha256": "fffbffc13a3c65b05c26cc2d079ac64c5d600957bfb59b0447314ec1f6d47496",
+      "bytes": 1567622
+    },
+    {
+      "path": "results/mechanism_sanity_checks.csv",
+      "sha256": "586ee2d0d7e7d991c50bd2a9cae4f56fb661912d57f985175064e05812a13833",
+      "bytes": 1143
+    },
+    {
+      "path": "results/mechanism_sanity_checks.json",
+      "sha256": "9d166397527f0f9e4eaf90468404403f83deb01e5ea2c6a0b170d21ec450c549",
+      "bytes": 4903
+    },
+    {
+      "path": "results/metrics.csv",
+      "sha256": "5dab3f468dd000e655826b20fce5ae62d6dcb576350714c12e2e824105b54861",
+      "bytes": 3846
+    },
+    {
+      "path": "results/paired_metrics.csv",
+      "sha256": "3b706081e530e65644eb8735649aa91e84401086a35dba1b38eaf1036f8bcba4",
+      "bytes": 151
+    },
+    {
+      "path": "results/summary.json",
+      "sha256": "33992720acdef59efb94803c3d1ecf2ea31ac8dedfc13ab4f6bfece0dbe7159b",
+      "bytes": 7996919
+    },
+    {
+      "path": "results/summary.md",
+      "sha256": "ce23a0454f0095db0b6afb7905b13c11e8455a53bfe2fdf459d4a6562192da5e",
+      "bytes": 832
+    }
+  ],
+  "receipt_files_excluded_to_avoid_circular_hashing": true
+}

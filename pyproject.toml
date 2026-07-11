@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openline-history-laundering-harness"
+version = "0.2.4"
+description = "A source-bound stochastic benchmark with path labels, action-changing counterfactuals, and portable evidence receipts."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Terrynce White"}]
+dependencies = []
+
+[project.scripts]
+openline-history-harness = "openline_history_harness.cli:main"
+openline-receipts = "openline_receipts_core.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = [
+  "openline_history_harness*",
+  "openline_receipts_core*"
+]
+exclude = [
+  "results*",
+  "receipts*",
+  "tests*",
+  "examples*"
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

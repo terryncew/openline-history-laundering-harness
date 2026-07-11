@@ -1,0 +1,2 @@
+comparison,paired_trial_estimate,cluster_bootstrap_ci95_low,cluster_bootstrap_ci95_high,trials
+C_minus_D_repeat_violation_rate,0.502,0.477,0.527,250

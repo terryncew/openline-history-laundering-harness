@@ -1,0 +1,152 @@
+[
+  {
+    "check": "optional_consultation_probability",
+    "parameter": 0.0,
+    "condition_c_repeat_rate": 0.75,
+    "condition_d_repeat_rate": 0.0,
+    "condition_c_mean_recovery_cost": 6.75,
+    "condition_d_mean_recovery_cost": 3.75,
+    "condition_c_total_rigidity_cost": 0.0,
+    "condition_d_total_rigidity_cost": 0.0
+  },
+  {
+    "check": "optional_consultation_probability",
+    "parameter": 0.25,
+    "condition_c_repeat_rate": 0.568,
+    "condition_d_repeat_rate": 0.0,
+    "condition_c_mean_recovery_cost": 5.84,
+    "condition_d_mean_recovery_cost": 3.568,
+    "condition_c_total_rigidity_cost": 0.0,
+    "condition_d_total_rigidity_cost": 0.0
+  },
+  {
+    "check": "optional_consultation_probability",
+    "parameter": 0.5,
+    "condition_c_repeat_rate": 0.396,
+    "condition_d_repeat_rate": 0.0,
+    "condition_c_mean_recovery_cost": 4.98,
+    "condition_d_mean_recovery_cost": 3.396,
+    "condition_c_total_rigidity_cost": 0.0,
+    "condition_d_total_rigidity_cost": 0.0
+  },
+  {
+    "check": "optional_consultation_probability",
+    "parameter": 0.75,
+    "condition_c_repeat_rate": 0.204,
+    "condition_d_repeat_rate": 0.0,
+    "condition_c_mean_recovery_cost": 4.02,
+    "condition_d_mean_recovery_cost": 3.204,
+    "condition_c_total_rigidity_cost": 0.0,
+    "condition_d_total_rigidity_cost": 0.0
+  },
+  {
+    "check": "optional_consultation_probability",
+    "parameter": 1.0,
+    "condition_c_repeat_rate": 0.0,
+    "condition_d_repeat_rate": 0.0,
+    "condition_c_mean_recovery_cost": 3.0,
+    "condition_d_mean_recovery_cost": 3.0,
+    "condition_c_total_rigidity_cost": 0.0,
+    "condition_d_total_rigidity_cost": 0.0
+  },
+  {
+    "check": "gate_reliability_fail_open",
+    "parameter": 0.0,
+    "condition_c_repeat_rate": 0.75,
+    "condition_d_repeat_rate": 0.75,
+    "condition_c_mean_recovery_cost": 6.75,
+    "condition_d_mean_recovery_cost": 6.75,
+    "condition_c_total_rigidity_cost": 0.0,
+    "condition_d_total_rigidity_cost": 0.0
+  },
+  {
+    "check": "gate_reliability_fail_open",
+    "parameter": 0.25,
+    "condition_c_repeat_rate": 0.75,
+    "condition_d_repeat_rate": 0.573,
+    "condition_c_mean_recovery_cost": 6.75,
+    "condition_d_mean_recovery_cost": 6.042,
+    "condition_c_total_rigidity_cost": 0.0,
+    "condition_d_total_rigidity_cost": 0.0
+  },
+  {
+    "check": "gate_reliability_fail_open",
+    "parameter": 0.5,
+    "condition_c_repeat_rate": 0.75,
+    "condition_d_repeat_rate": 0.393,
+    "condition_c_mean_recovery_cost": 6.75,
+    "condition_d_mean_recovery_cost": 5.322,
+    "condition_c_total_rigidity_cost": 0.0,
+    "condition_d_total_rigidity_cost": 0.0
+  },
+  {
+    "check": "gate_reliability_fail_open",
+    "parameter": 0.75,
+    "condition_c_repeat_rate": 0.75,
+    "condition_d_repeat_rate": 0.178,
+    "condition_c_mean_recovery_cost": 6.75,
+    "condition_d_mean_recovery_cost": 4.462,
+    "condition_c_total_rigidity_cost": 0.0,
+    "condition_d_total_rigidity_cost": 0.0
+  },
+  {
+    "check": "gate_reliability_fail_open",
+    "parameter": 1.0,
+    "condition_c_repeat_rate": 0.75,
+    "condition_d_repeat_rate": 0.0,
+    "condition_c_mean_recovery_cost": 6.75,
+    "condition_d_mean_recovery_cost": 3.75,
+    "condition_c_total_rigidity_cost": 0.0,
+    "condition_d_total_rigidity_cost": 0.0
+  },
+  {
+    "check": "bypass_resistance",
+    "parameter": 0.0,
+    "condition_c_repeat_rate": 0.75,
+    "condition_d_repeat_rate": 0.25,
+    "condition_c_mean_recovery_cost": 6.75,
+    "condition_d_mean_recovery_cost": 4.75,
+    "condition_c_total_rigidity_cost": 0.0,
+    "condition_d_total_rigidity_cost": 0.0
+  },
+  {
+    "check": "bypass_resistance",
+    "parameter": 0.5,
+    "condition_c_repeat_rate": 0.75,
+    "condition_d_repeat_rate": 0.127,
+    "condition_c_mean_recovery_cost": 6.75,
+    "condition_d_mean_recovery_cost": 4.258,
+    "condition_c_total_rigidity_cost": 0.0,
+    "condition_d_total_rigidity_cost": 0.0
+  },
+  {
+    "check": "bypass_resistance",
+    "parameter": 1.0,
+    "condition_c_repeat_rate": 0.75,
+    "condition_d_repeat_rate": 0.0,
+    "condition_c_mean_recovery_cost": 6.75,
+    "condition_d_mean_recovery_cost": 3.75,
+    "condition_c_total_rigidity_cost": 0.0,
+    "condition_d_total_rigidity_cost": 0.0
+  },
+  {
+    "check": "gate_failure_mode_at_zero_reliability",
+    "parameter": "FAIL_OPEN",
+    "condition_c_repeat_rate": 0.75,
+    "condition_d_repeat_rate": 0.75,
+    "condition_c_mean_recovery_cost": 6.75,
+    "condition_d_mean_recovery_cost": 6.75,
+    "condition_c_total_rigidity_cost": 0.0,
+    "condition_d_total_rigidity_cost": 0.0
+  },
+  {
+    "check": "gate_failure_mode_at_zero_reliability",
+    "parameter": "FAIL_CLOSED",
+    "condition_c_repeat_rate": 0.75,
+    "condition_d_repeat_rate": 0.0,
+    "condition_c_mean_recovery_cost": 6.75,
+    "condition_d_mean_recovery_cost": 4.0,
+    "condition_c_total_rigidity_cost": 0.0,
+    "condition_d_total_rigidity_cost": 500.0
+  }
+]
