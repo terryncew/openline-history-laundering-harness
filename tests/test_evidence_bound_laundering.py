@@ -401,8 +401,8 @@ def test_final_receipt_binds_manifest_and_executing_source(
             encoding="utf-8"
         )
     )
-    assert manifest["version"] == "0.2.4"
-    assert final["distribution_version"] == "0.2.4"
+    assert manifest["version"] == "0.3.1"
+    assert final["distribution_version"] == "0.3.1"
     assert final["distribution_record_hash"] is None
     assert manifest["source_binding"][
         "runtime_package_file_count"
@@ -423,7 +423,7 @@ def test_source_binding_does_not_depend_on_output_cwd(
 def test_source_checkout_uses_executing_package_version():
     snapshot = build_source_snapshot()
     assert snapshot["source_mode"] == "source_checkout"
-    assert snapshot["distribution_version"] == "0.2.4"
+    assert snapshot["distribution_version"] == "0.3.1"
     assert snapshot["distribution_record_hash"] is None
 
 
@@ -440,7 +440,7 @@ def test_pipeline_returns_executing_distribution_version(tmp_path: Path):
     assert binding["distribution_name"] == (
         "openline-history-laundering-harness"
     )
-    assert binding["distribution_version"] == "0.2.4"
+    assert binding["distribution_version"] == "0.3.1"
 
 
 def test_invalid_run_does_not_touch_existing_evidence(tmp_path: Path):

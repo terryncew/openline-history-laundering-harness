@@ -110,7 +110,7 @@ def run_pipeline(
 
         manifest_path = write_manifest(
             staging_root,
-            version="0.2.4",
+            version="0.3.1",
             output_paths=output_paths,
             source_snapshot=source_snapshot,
         )

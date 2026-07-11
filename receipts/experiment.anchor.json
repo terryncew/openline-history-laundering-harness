@@ -1,11 +1,11 @@
 {
-  "anchor_hash": "ff41c81070bc7780ccd003d1aa57c7fa88f993f58586723a3d9e246fd5d991c7",
-  "anchor_id": "fa4fccea-3b41-4ca2-ba6a-6fb9eb3be2fd",
-  "chain_digest": "22fa93cfcaa3c41f447ac7ef6951111814e7320006600a9bd495dfddf84a43fa",
-  "created_at": 1783740785.0014102,
+  "anchor_hash": "a3e24834a8d47906db61972061a1501d07a5f260ecaa0803f92b8018fdd8c3ee",
+  "anchor_id": "d1e107a7-fcc1-41c5-b3af-ff718c2280ed",
+  "chain_digest": "4888b08dc84ea7989d6b43130f71cffb828ece7099e33c750b74425117b16bbd",
+  "created_at": 1783787363.77976,
   "expected_count": 3,
-  "expected_last_hash": "8a065690afc721d2de94d8211db27f3f73a943bd40d1f2710ea0ae0522caffb8",
-  "receipt_path": "/mnt/data/.hlh-staging-r8rqi8j4/receipts/experiment.jsonl",
+  "expected_last_hash": "109ac979a5717541ed2d06bf8bb2d38fd72270ebfca4f1634f68efba0a8d2093",
+  "receipt_path": "/workspace/scratch/4d95a90e4eac/.hlh-staging-0dzvmgjg/receipts/experiment.jsonl",
   "schema": "openline.receipt_anchor.v0.1",
   "security_boundary": "Unsigned local checkpoint. Completeness depends on retention outside the receipt writer's unilateral control."
 }

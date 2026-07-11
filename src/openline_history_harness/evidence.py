@@ -7,6 +7,7 @@ import json
 import os
 import subprocess
 from pathlib import Path
+from statistics import mean
 from typing import Any, Dict, Iterable, List, Optional
 
 from openline_receipts_core import (
@@ -31,6 +32,8 @@ SOURCE_FILES = [
     "PATCH_NOTES_v0.2.2.md",
     "PATCH_NOTES_v0.2.3.md",
     "PATCH_NOTES_v0.2.4.md",
+    "PATCH_NOTES_v0.3.0.md",
+    "PATCH_NOTES_v0.3.1.md",
     ".gitignore",
 ]
 PACKAGE_NAMES = [
@@ -318,7 +321,7 @@ def emit_evidence_chain(
             "config": config,
             **source_fields,
         },
-        schema="openline.history_laundering.v0.2.4",
+        schema="openline.history_laundering.v0.3.1",
     )
 
     append_receipt(
@@ -328,7 +331,7 @@ def emit_evidence_chain(
             "condition_metrics": condition_metrics,
             "paired_comparison": paired_comparison,
         },
-        schema="openline.history_laundering.v0.2.4",
+        schema="openline.history_laundering.v0.3.1",
     )
 
     artifacts = {
@@ -355,7 +358,7 @@ def emit_evidence_chain(
                 "checks, manifest, and executing package snapshot."
             ),
         },
-        schema="openline.history_laundering.v0.2.4",
+        schema="openline.history_laundering.v0.3.1",
     )
 
     anchor = seal_chain(receipt_path, anchor_path)
@@ -384,7 +387,7 @@ def _equal_values(left: Any, right: Any) -> bool:
     return left == right
 
 
-def _semantic_result_errors(
+def _history_semantic_result_errors(
     root: Path,
     receipt_rows: List[Dict[str, Any]],
 ) -> List[Dict[str, Any]]:
@@ -542,6 +545,472 @@ def _semantic_result_errors(
     return errors
 
 
+def _csv_rows(path: Path) -> List[Dict[str, str]]:
+    with path.open(newline="", encoding="utf-8") as handle:
+        return list(csv.DictReader(handle))
+
+
+def _as_bool(value: Any) -> bool:
+    if isinstance(value, bool):
+        return value
+    if value == "True":
+        return True
+    if value == "False":
+        return False
+    raise ValueError(f"not a boolean: {value!r}")
+
+
+def _mean_field(rows: List[Dict[str, str]], key: str) -> float:
+    return mean(float(row[key]) for row in rows)
+
+
+def _taphonomy_semantic_result_errors(
+    root: Path,
+) -> List[Dict[str, Any]]:
+    """Recompute Taphonomy claims from bound pair and seed records."""
+
+    from .taphonomy import (
+        accountability_dark_matter_ratio,
+        chapman_estimate,
+    )
+
+    errors: List[Dict[str, Any]] = []
+    try:
+        summary = json.loads(
+            (root / "results/summary.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        seed_rows = _csv_rows(root / "results/seed_metrics.csv")
+        pair_rows = _csv_rows(root / "results/pair_metrics.csv")
+        sensitivity_rows = _csv_rows(
+            root / "results/sensitivity.csv"
+        )
+        sensitivity_seed_rows = _csv_rows(
+            root / "results/sensitivity_seed_metrics.csv"
+        )
+    except Exception as exc:
+        return [{
+            "reason": "taphonomy_semantic_inputs_unreadable",
+            "detail": str(exc),
+        }]
+
+    seed_by_key = {
+        (row["scenario"], int(row["seed"])): row
+        for row in seed_rows
+    }
+    pairs_by_key: Dict[
+        tuple[str, int], List[Dict[str, str]]
+    ] = {}
+
+    for row in pair_rows:
+        key = (row["scenario"], int(row["seed"]))
+        pairs_by_key.setdefault(key, []).append(row)
+        seed_row = seed_by_key.get(key)
+        if seed_row is None:
+            errors.append({
+                "reason": "taphonomy_pair_seed_missing",
+                "scenario": key[0],
+                "seed": key[1],
+            })
+            continue
+        try:
+            n_a = int(row["n_a"])
+            n_b = int(row["n_b"])
+            overlap = int(row["overlap_ab"])
+            union = int(row["observed_union_ab"])
+            population = int(row["ground_truth_population"])
+            estimate = chapman_estimate(n_a, n_b, overlap)
+            dark_ratio = accountability_dark_matter_ratio(
+                estimate,
+                union,
+            )
+            heldout_count = int(
+                seed_row[f"captured_{row['heldout_witness']}"]
+            )
+            actual_new = int(row["actual_new_from_heldout"])
+            predicted_new = heldout_count * dark_ratio
+            expected = {
+                "chapman_estimate": estimate,
+                "chapman_below_observed_union": estimate < union,
+                "estimated_dark_matter_ratio": dark_ratio,
+                "true_pair_dark_matter_ratio": (
+                    (population - union) / population
+                    if population
+                    else 0.0
+                ),
+                "population_relative_error": (
+                    abs(estimate - population) / population
+                    if population
+                    else 0.0
+                ),
+                "predicted_new_from_heldout": predicted_new,
+                "heldout_prediction_error_rate": (
+                    abs(predicted_new - actual_new)
+                    / max(1, heldout_count)
+                ),
+            }
+            for field, value in expected.items():
+                reported: Any = row[field]
+                if isinstance(value, bool):
+                    reported = _as_bool(reported)
+                else:
+                    reported = float(reported)
+                if not _equal_values(value, reported):
+                    errors.append({
+                        "reason": "chapman_recompute_mismatch",
+                        "scenario": key[0],
+                        "seed": key[1],
+                        "witness_a": row["witness_a"],
+                        "witness_b": row["witness_b"],
+                        "metric": field,
+                    })
+                    break
+        except Exception as exc:
+            errors.append({
+                "reason": "taphonomy_pair_recompute_error",
+                "scenario": key[0],
+                "seed": key[1],
+                "detail": str(exc),
+            })
+
+    for key, seed_row in seed_by_key.items():
+        rows = pairs_by_key.get(key, [])
+        if len(rows) != 3:
+            errors.append({
+                "reason": "taphonomy_pair_count_mismatch",
+                "scenario": key[0],
+                "seed": key[1],
+                "count": len(rows),
+            })
+            continue
+        try:
+            capture_keys = [
+                name
+                for name in seed_row
+                if name.startswith("captured_")
+            ]
+            capture_total = sum(
+                int(seed_row[name]) for name in capture_keys
+            )
+            pair_overlap_total = sum(
+                int(row["overlap_ab"]) for row in rows
+            )
+            triple_overlap = int(seed_row["triple_overlap_all"])
+            union = (
+                capture_total - pair_overlap_total + triple_overlap
+            )
+            population = int(seed_row["ground_truth_population"])
+            primary = next(
+                row
+                for row in rows
+                if _as_bool(row["primary_validation_pair"])
+            )
+            expected = {
+                "observed_union_all": union,
+                "true_dark_matter_ratio_all": (
+                    (population - union) / population
+                    if population
+                    else 0.0
+                ),
+                "repeat_violation_rate": (
+                    int(seed_row["repeat_violations"])
+                    / int(seed_row["repeat_opportunities"])
+                    if int(seed_row["repeat_opportunities"])
+                    else 0.0
+                ),
+                "mean_pair_population_relative_error": mean(
+                    float(row["population_relative_error"])
+                    for row in rows
+                ),
+                "mean_heldout_prediction_error_rate": mean(
+                    float(row["heldout_prediction_error_rate"])
+                    for row in rows
+                ),
+                "primary_population_relative_error": float(
+                    primary["population_relative_error"]
+                ),
+                "primary_heldout_prediction_error_rate": float(
+                    primary["heldout_prediction_error_rate"]
+                ),
+            }
+            for field, value in expected.items():
+                reported = (
+                    int(seed_row[field])
+                    if isinstance(value, int)
+                    else float(seed_row[field])
+                )
+                if not _equal_values(value, reported):
+                    errors.append({
+                        "reason": "taphonomy_seed_recompute_mismatch",
+                        "scenario": key[0],
+                        "seed": key[1],
+                        "metric": field,
+                    })
+                    break
+        except Exception as exc:
+            errors.append({
+                "reason": "taphonomy_seed_recompute_error",
+                "scenario": key[0],
+                "seed": key[1],
+                "detail": str(exc),
+            })
+
+    scenario_groups: Dict[str, List[Dict[str, str]]] = {}
+    for row in seed_rows:
+        scenario_groups.setdefault(row["scenario"], []).append(row)
+    recomputed_scenarios: Dict[str, Dict[str, Any]] = {}
+    for scenario, rows in scenario_groups.items():
+        witness_fields = [
+            key for key in rows[0] if key.startswith("captured_")
+        ]
+        recomputed_scenarios[scenario] = {
+            "mean_ground_truth_population": _mean_field(
+                rows, "ground_truth_population"
+            ),
+            "mean_observed_union_all": _mean_field(
+                rows, "observed_union_all"
+            ),
+            "mean_true_dark_matter_ratio_all": _mean_field(
+                rows, "true_dark_matter_ratio_all"
+            ),
+            "mean_pair_population_relative_error": _mean_field(
+                rows, "mean_pair_population_relative_error"
+            ),
+            "mean_heldout_prediction_error_rate": _mean_field(
+                rows, "mean_heldout_prediction_error_rate"
+            ),
+            "mean_primary_population_relative_error": _mean_field(
+                rows, "primary_population_relative_error"
+            ),
+            "mean_primary_heldout_prediction_error_rate": _mean_field(
+                rows, "primary_heldout_prediction_error_rate"
+            ),
+            "mean_repeat_violation_rate": _mean_field(
+                rows, "repeat_violation_rate"
+            ),
+            "mean_capture_counts": {
+                field.removeprefix("captured_"): _mean_field(
+                    rows, field
+                )
+                for field in witness_fields
+            },
+        }
+        reported = summary.get("scenario_summary", {}).get(scenario)
+        if not _equal_values(
+            recomputed_scenarios[scenario],
+            reported,
+        ):
+            errors.append({
+                "reason": "taphonomy_summary_recompute_mismatch",
+                "scenario": scenario,
+            })
+
+    sensitivity_groups: Dict[
+        tuple[str, float], List[Dict[str, str]]
+    ] = {}
+    for row in sensitivity_seed_rows:
+        key = (row["sweep"], float(row["parameter"]))
+        sensitivity_groups.setdefault(key, []).append(row)
+    recomputed_sensitivity: List[Dict[str, Any]] = []
+    for reported in sensitivity_rows:
+        key = (reported["sweep"], float(reported["parameter"]))
+        rows = sensitivity_groups.get(key, [])
+        if not rows:
+            errors.append({
+                "reason": "sensitivity_seed_rows_missing",
+                "sweep": key[0],
+                "parameter": key[1],
+            })
+            continue
+        expected = {
+            "sweep": key[0],
+            "parameter": key[1],
+            "seeds": len(rows),
+            "mean_ground_truth_population": _mean_field(
+                rows, "ground_truth_population"
+            ),
+            "mean_true_dark_matter_ratio_all": _mean_field(
+                rows, "true_dark_matter_ratio_all"
+            ),
+            "mean_primary_population_relative_error": _mean_field(
+                rows, "primary_population_relative_error"
+            ),
+            "mean_primary_heldout_prediction_error_rate": _mean_field(
+                rows, "primary_heldout_prediction_error_rate"
+            ),
+        }
+        converted = {
+            "sweep": reported["sweep"],
+            "parameter": float(reported["parameter"]),
+            "seeds": int(reported["seeds"]),
+            "mean_ground_truth_population": float(
+                reported["mean_ground_truth_population"]
+            ),
+            "mean_true_dark_matter_ratio_all": float(
+                reported["mean_true_dark_matter_ratio_all"]
+            ),
+            "mean_primary_population_relative_error": float(
+                reported["mean_primary_population_relative_error"]
+            ),
+            "mean_primary_heldout_prediction_error_rate": float(
+                reported[
+                    "mean_primary_heldout_prediction_error_rate"
+                ]
+            ),
+        }
+        if not _equal_values(expected, converted):
+            errors.append({
+                "reason": "sensitivity_recompute_mismatch",
+                "sweep": key[0],
+                "parameter": key[1],
+            })
+        recomputed_sensitivity.append(expected)
+
+    try:
+        orthogonal = recomputed_scenarios["orthogonal_capture"]
+        correlated = recomputed_scenarios["correlated_capture"]
+        optional = recomputed_scenarios["orthogonal_optional"]
+        enforced = recomputed_scenarios["orthogonal_enforced"]
+        low_capture = recomputed_scenarios[
+            "orthogonal_low_capture"
+        ]
+        orthogonal_capture = mean(
+            orthogonal["mean_capture_counts"].values()
+        )
+        correlated_capture = mean(
+            correlated["mean_capture_counts"].values()
+        )
+        marginal_difference = (
+            abs(orthogonal_capture - correlated_capture)
+            / max(1.0, orthogonal_capture)
+        )
+        capture_sweep = [
+            row
+            for row in recomputed_sensitivity
+            if row["sweep"] == "capture_probability"
+        ]
+        correlation_sweep = [
+            row
+            for row in recomputed_sensitivity
+            if row["sweep"] == "shared_failure_correlation"
+        ]
+        capture_sweep.sort(key=lambda row: row["parameter"])
+        correlation_sweep.sort(key=lambda row: row["parameter"])
+        tests = {
+            "orthogonal_population_estimate_beats_correlated": (
+                orthogonal[
+                    "mean_primary_population_relative_error"
+                ]
+                < correlated[
+                    "mean_primary_population_relative_error"
+                ]
+            ),
+            "orthogonal_heldout_prediction_beats_correlated": (
+                orthogonal[
+                    "mean_primary_heldout_prediction_error_rate"
+                ]
+                < correlated[
+                    "mean_primary_heldout_prediction_error_rate"
+                ]
+            ),
+            "matched_marginal_capture_counts": (
+                marginal_difference <= 0.05
+            ),
+            "higher_capture_reduces_true_history_gap": (
+                orthogonal["mean_true_dark_matter_ratio_all"]
+                < low_capture["mean_true_dark_matter_ratio_all"]
+            ),
+            "enforced_uptake_reduces_recurrence": (
+                enforced["mean_repeat_violation_rate"]
+                < optional["mean_repeat_violation_rate"]
+            ),
+            "uptake_does_not_materially_change_hidden_share": (
+                abs(
+                    enforced["mean_true_dark_matter_ratio_all"]
+                    - optional["mean_true_dark_matter_ratio_all"]
+                )
+                <= 0.03
+            ),
+            "capture_sweep_reduces_hidden_share": (
+                capture_sweep[0]["mean_true_dark_matter_ratio_all"]
+                > capture_sweep[-1][
+                    "mean_true_dark_matter_ratio_all"
+                ]
+            ),
+            "correlation_sweep_increases_population_error": (
+                correlation_sweep[0][
+                    "mean_primary_population_relative_error"
+                ]
+                < correlation_sweep[-1][
+                    "mean_primary_population_relative_error"
+                ]
+            ),
+            "correlation_sweep_increases_heldout_error": (
+                correlation_sweep[0][
+                    "mean_primary_heldout_prediction_error_rate"
+                ]
+                < correlation_sweep[-1][
+                    "mean_primary_heldout_prediction_error_rate"
+                ]
+            ),
+        }
+        expected_comparisons = {
+            "marginal_capture_difference": marginal_difference,
+            "tests": tests,
+        }
+        if not _equal_values(
+            expected_comparisons,
+            summary.get("comparisons"),
+        ):
+            errors.append({
+                "reason": "taphonomy_comparison_recompute_mismatch"
+            })
+        falsifier_passed = (
+            tests[
+                "orthogonal_population_estimate_beats_correlated"
+            ]
+            and tests[
+                "orthogonal_heldout_prediction_beats_correlated"
+            ]
+            and tests["matched_marginal_capture_counts"]
+        )
+        if summary.get("falsifier", {}).get("passed") != falsifier_passed:
+            errors.append({
+                "reason": "taphonomy_falsifier_recompute_mismatch"
+            })
+    except Exception as exc:
+        errors.append({
+            "reason": "taphonomy_aggregate_recompute_error",
+            "detail": str(exc),
+        })
+
+    return errors
+
+
+def _semantic_result_errors(
+    root: Path,
+    receipt_rows: List[Dict[str, Any]],
+) -> List[Dict[str, Any]]:
+    evidence_receipt = next(
+        (
+            row
+            for row in reversed(receipt_rows)
+            if row.get("receipt_type") == "evidence_bundle"
+        ),
+        {},
+    )
+    schema = str(evidence_receipt.get("schema", ""))
+    if schema.startswith("openline.history_laundering."):
+        return _history_semantic_result_errors(root, receipt_rows)
+    if schema.startswith("openline.causal_taphonomy."):
+        return _taphonomy_semantic_result_errors(root)
+    return [{
+        "reason": "unsupported_semantic_schema",
+        "schema": schema,
+    }]
+
+
 def verify_evidence_bundle(
     *,
     root: str | Path,
@@ -673,7 +1142,7 @@ def verify_evidence_bundle(
         "semantic_recomputation": (
             "passed"
             if chain["valid"] and not any(
-                error["reason"].startswith("semantic_")
+                "semantic" in error["reason"]
                 or "recompute" in error["reason"]
                 or "metrics_csv" in error["reason"]
                 for error in errors
@@ -686,4 +1155,3 @@ def verify_evidence_bundle(
             else None
         ),
     }
-

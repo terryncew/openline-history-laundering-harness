@@ -1,9 +1,9 @@
 {
   "repo": "openline-history-laundering-harness",
-  "version": "0.2.4",
+  "version": "0.3.1",
   "source_binding": {
     "source_mode": "source_checkout",
-    "source_file_count": 29,
+    "source_file_count": 34,
     "source_files": [
       {
         "path": ".gitignore",
@@ -31,9 +31,19 @@
         "bytes": 1030
       },
       {
+        "path": "PATCH_NOTES_v0.3.0.md",
+        "sha256": "b978b693b48e2bac3a120fde0566afb7ed7e88b543ae681c318fb8b79bc30199",
+        "bytes": 621
+      },
+      {
+        "path": "PATCH_NOTES_v0.3.1.md",
+        "sha256": "5ed08acd2c914f3b729f09c5c98b9846778eeb2436f8369cf0991db2be0231be",
+        "bytes": 1224
+      },
+      {
         "path": "README.md",
-        "sha256": "3a1328ecf8cdaa56b35cf9354b0d73bd4289a5ac4f2dc5f30f790838ef6ba498",
-        "bytes": 4676
+        "sha256": "73125291a79efded97626ac79186ba0bda36b2656bab55e305b24f6f63173cf7",
+        "bytes": 6415
       },
       {
         "path": "VENDORED_RECEIPTS_CORE.md",
@@ -41,14 +51,19 @@
         "bytes": 750
       },
       {
+        "path": "docs/CAUSAL_TAPHONOMY.md",
+        "sha256": "94925982ca8abe7357711ad97b18347bc44b1a1c36ce42061c87d63c836d01c1",
+        "bytes": 2475
+      },
+      {
         "path": "docs/CLAIM_BOUNDARY.md",
-        "sha256": "ad7807d6c64c2beebe68a7158d01b436916536fa4bb5e02b19dd6229c9070400",
-        "bytes": 1051
+        "sha256": "8afe48717b3bb7bc8e52a15078a434a61591f7915ddd3da793d169e34b553a0b",
+        "bytes": 1078
       },
       {
         "path": "docs/EVIDENCE_BINDING.md",
-        "sha256": "c1f7f8b6f750cebab464da37ee316c8469f56e2a2ef2d2092e0b62adff3c27b9",
-        "bytes": 1916
+        "sha256": "b3ba0f7e048a0cf4398cfbf493f5207e28ca184b96cd45d2b7602f9cf335e702",
+        "bytes": 2696
       },
       {
         "path": "docs/EXPERIMENT_SPEC.md",
@@ -67,12 +82,12 @@
       },
       {
         "path": "pyproject.toml",
-        "sha256": "28571143187b40d57141dea80e9da75468e904832795e2fd14f4eca7da17861d",
-        "bytes": 820
+        "sha256": "11d0f3f8178d34209fdf19518f1b7235d9434945a11f04271a20da9426ad75a1",
+        "bytes": 812
       },
       {
         "path": "src/openline_history_harness/__init__.py",
-        "sha256": "974bf16959f4243e49ead9737ce3b2e886c6a09ab844c1e631754ad1ebc419e6",
+        "sha256": "a9b76f833693a3403f033c03ee8cba47f0fdcbc81e75a117449b2b22c75edcf6",
         "bytes": 179
       },
       {
@@ -82,13 +97,13 @@
       },
       {
         "path": "src/openline_history_harness/cli.py",
-        "sha256": "d83ba619da329944860bcf7d515a62bbfdd766e9c722a664f0777520098dfff5",
-        "bytes": 3897
+        "sha256": "5f2521ffde5cdc993c84984daac3bb2e7e2cac815f7ed0935d0fcca43255b90d",
+        "bytes": 6008
       },
       {
         "path": "src/openline_history_harness/evidence.py",
-        "sha256": "6b669943e57e881dcbf4185e5a7bb48874460c7b5aba47ce9f4fb9f7370dfea1",
-        "bytes": 21514
+        "sha256": "7df0c4e4fca6cc31adcfd9f462720e0f70e9bedac680e0463ee47f782c7a6025",
+        "bytes": 38518
       },
       {
         "path": "src/openline_history_harness/experiment.py",
@@ -107,7 +122,7 @@
       },
       {
         "path": "src/openline_history_harness/pipeline.py",
-        "sha256": "6c1302ef462ef54cd987b741f0328e170feafe52b44b011f7a20db61bab3e79c",
+        "sha256": "ea676305568464909bd1c284dc2ae97efc731f7c959301ca6138028bb0270f78",
         "bytes": 5756
       },
       {
@@ -124,6 +139,11 @@
         "path": "src/openline_history_harness/stores.py",
         "sha256": "41e36ad1f1eb91e3eeafb41220c4c7ed65a66ce3676de09a0598b5aca43e7906",
         "bytes": 2693
+      },
+      {
+        "path": "src/openline_history_harness/taphonomy.py",
+        "sha256": "43f39036245131ad8b17123b07eff3a1f5373b5958fcd7e49b8543c9cb456194",
+        "bytes": 35427
       },
       {
         "path": "src/openline_history_harness/world.py",
@@ -146,16 +166,21 @@
         "bytes": 8351
       },
       {
+        "path": "tests/test_causal_taphonomy.py",
+        "sha256": "d948ada08102341b681c2aca1dbe157b0e2c6b754161df3795b3c212aeb8751c",
+        "bytes": 11763
+      },
+      {
         "path": "tests/test_evidence_bound_laundering.py",
-        "sha256": "f5254aa0e611609e6ef31898f5e5771ec24fe30caf6e64af06f98e15b8d838a0",
+        "sha256": "e8593e896bb6fb6da6f204053101517aa813f04c92f60c52c27621e472d9747e",
         "bytes": 18215
       }
     ],
-    "source_tree_hash": "739b0c75c63be0962cb4663a71b3b899a5d3b7b915ad8a3377c260cd0c0af4c4",
-    "runtime_package_file_count": 15,
-    "runtime_package_hash": "4cae5080e777a7fb89f3acfb2272b6b5ca9f27f0dfe6f625eddd6bfd65e13967",
+    "source_tree_hash": "0fa715a4c9d8896b61b1529b85e848262d5f3297762f9c0257d3d4d0fc9bb289",
+    "runtime_package_file_count": 16,
+    "runtime_package_hash": "411da8ee473c57de515359c3dd359510387fa63860d89f88a8469a13befbd942",
     "distribution_name": "openline-history-laundering-harness",
-    "distribution_version": "0.2.4",
+    "distribution_version": "0.3.1",
     "distribution_record_hash": null,
     "source_commit": null,
     "source_commit_status": "not_in_git_checkout"
@@ -163,18 +188,18 @@
   "artifacts": [
     {
       "path": "results/causal_attributions.csv",
-      "sha256": "679afcfa875eb1f09c179a519f3a759f5e626a955e86633fd6bf1f948ddea0d4",
-      "bytes": 128101
+      "sha256": "a4c17f49804e7b4837cd9faae3e0f466019fc2a47a047c816987c53757e2bf59",
+      "bytes": 247719
     },
     {
       "path": "results/counterfactual_pairs.csv",
-      "sha256": "28cab669841caef7cc50aedd11a5e97c2cb251547b3dd40c80b74e79874f97b1",
-      "bytes": 53480
+      "sha256": "e20b23dd7b9acc7b5cd3c16d10a4a3042d8144ed3080b49f8d64c5b2daf58125",
+      "bytes": 107252
     },
     {
       "path": "results/episodes.csv",
-      "sha256": "fffbffc13a3c65b05c26cc2d079ac64c5d600957bfb59b0447314ec1f6d47496",
-      "bytes": 1567622
+      "sha256": "c3b56057e0d2ea437dda793185ea7c6d17dab6839879016114ddb28871ef3da4",
+      "bytes": 3137234
     },
     {
       "path": "results/mechanism_sanity_checks.csv",
@@ -188,22 +213,22 @@
     },
     {
       "path": "results/metrics.csv",
-      "sha256": "5dab3f468dd000e655826b20fce5ae62d6dcb576350714c12e2e824105b54861",
-      "bytes": 3846
+      "sha256": "f802464436e231da27524861b49184a6f9c36a26fbc9354dd1f4b4dba27abb10",
+      "bytes": 3883
     },
     {
       "path": "results/paired_metrics.csv",
-      "sha256": "3b706081e530e65644eb8735649aa91e84401086a35dba1b38eaf1036f8bcba4",
-      "bytes": 151
+      "sha256": "59616329f813bfd2352fbcfe87d452dfd14f8296313858d7145494225f7d9092",
+      "bytes": 152
     },
     {
       "path": "results/summary.json",
-      "sha256": "33992720acdef59efb94803c3d1ecf2ea31ac8dedfc13ab4f6bfece0dbe7159b",
-      "bytes": 7996919
+      "sha256": "56646f20bc035d7b74bf92f30a5d402d9e7f7a8b58a764027372cba1a545bd10",
+      "bytes": 15927323
     },
     {
       "path": "results/summary.md",
-      "sha256": "ce23a0454f0095db0b6afb7905b13c11e8455a53bfe2fdf459d4a6562192da5e",
+      "sha256": "30dd5d3a1e09ae3d086d352f94e009c25692572d6b0b5418fe76fdb65b293e17",
       "bytes": 832
     }
   ],

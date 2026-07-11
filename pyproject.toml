@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "openline-history-laundering-harness"
-version = "0.2.4"
-description = "A source-bound stochastic benchmark with path labels, action-changing counterfactuals, and portable evidence receipts."
+version = "0.3.1"
+description = "Source-bound experiments for history laundering and hidden-event estimation from independent receipt overlaps."
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}

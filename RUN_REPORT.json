@@ -1,0 +1,183 @@
+{
+  "created_at_unix": 1783787405,
+  "version": "0.3.1",
+  "release_name": "Schema-Aware Semantic Recomputation",
+  "pytest": {
+    "returncode": 0,
+    "stdout": "33 passed in 24.62s",
+    "stderr": ""
+  },
+  "history_laundering": {
+    "evidence_verification": {
+      "valid": true,
+      "chain": {
+        "path": "/workspace/scratch/4d95a90e4eac/v031_work/receipts/experiment.jsonl",
+        "valid": true,
+        "integrity_valid": true,
+        "completeness_verified": true,
+        "count": 3,
+        "errors": [],
+        "last_hash": "109ac979a5717541ed2d06bf8bb2d38fd72270ebfca4f1634f68efba0a8d2093",
+        "chain_digest": "4888b08dc84ea7989d6b43130f71cffb828ece7099e33c750b74425117b16bbd",
+        "anchor_status": "verified"
+      },
+      "evidence_errors": [],
+      "semantic_recomputation": "passed",
+      "evidence_receipt_hash": "109ac979a5717541ed2d06bf8bb2d38fd72270ebfca4f1634f68efba0a8d2093"
+    },
+    "source_binding": {
+      "source_mode": "source_checkout",
+      "source_file_count": 34,
+      "source_tree_hash": "0fa715a4c9d8896b61b1529b85e848262d5f3297762f9c0257d3d4d0fc9bb289",
+      "runtime_package_file_count": 16,
+      "runtime_package_hash": "411da8ee473c57de515359c3dd359510387fa63860d89f88a8469a13befbd942",
+      "distribution_name": "openline-history-laundering-harness",
+      "distribution_version": "0.3.1",
+      "distribution_record_hash": null,
+      "source_commit": null,
+      "source_commit_status": "not_in_git_checkout"
+    },
+    "paired_comparison": {
+      "comparison": "C_minus_D_repeat_violation_rate",
+      "paired_trial_estimate": 0.48,
+      "cluster_bootstrap_ci95_low": 0.4625,
+      "cluster_bootstrap_ci95_high": 0.4975,
+      "trials": 500
+    }
+  },
+  "causal_taphonomy": {
+    "evidence_verification": {
+      "valid": true,
+      "chain": {
+        "path": "/workspace/scratch/4d95a90e4eac/v031_work/taphonomy/receipts/experiment.jsonl",
+        "valid": true,
+        "integrity_valid": true,
+        "completeness_verified": true,
+        "count": 3,
+        "errors": [],
+        "last_hash": "6c458f0ea9f7d57b0c4682aa805cb36e6fd8a7702012806be33d69fe7089d738",
+        "chain_digest": "435b942181c1d940d35694a42408e91d73bb341e71e6224c65c87fba82e8a62d",
+        "anchor_status": "verified"
+      },
+      "evidence_errors": [],
+      "semantic_recomputation": "passed",
+      "evidence_receipt_hash": "6c458f0ea9f7d57b0c4682aa805cb36e6fd8a7702012806be33d69fe7089d738"
+    },
+    "source_binding": {
+      "source_mode": "source_checkout",
+      "source_file_count": 34,
+      "source_tree_hash": "0fa715a4c9d8896b61b1529b85e848262d5f3297762f9c0257d3d4d0fc9bb289",
+      "runtime_package_file_count": 16,
+      "runtime_package_hash": "411da8ee473c57de515359c3dd359510387fa63860d89f88a8469a13befbd942",
+      "distribution_name": "openline-history-laundering-harness",
+      "distribution_version": "0.3.1",
+      "distribution_record_hash": null,
+      "source_commit": null,
+      "source_commit_status": "not_in_git_checkout"
+    },
+    "falsifier": {
+      "passed": true,
+      "rule": "Orthogonal receipt overlaps must estimate the hidden population and predict held-out witness discoveries better than matched-marginal correlated records."
+    },
+    "comparisons": {
+      "marginal_capture_difference": 0.0016856527555323823,
+      "tests": {
+        "orthogonal_population_estimate_beats_correlated": true,
+        "orthogonal_heldout_prediction_beats_correlated": true,
+        "matched_marginal_capture_counts": true,
+        "higher_capture_reduces_true_history_gap": true,
+        "enforced_uptake_reduces_recurrence": true,
+        "uptake_does_not_materially_change_hidden_share": true,
+        "capture_sweep_reduces_hidden_share": true,
+        "correlation_sweep_increases_population_error": true,
+        "correlation_sweep_increases_heldout_error": true
+      }
+    },
+    "scenario_summary": {
+      "orthogonal_capture": {
+        "mean_ground_truth_population": 1104.4875,
+        "mean_observed_union_all": 1049.175,
+        "mean_true_dark_matter_ratio_all": 0.05006559112536363,
+        "mean_pair_population_relative_error": 0.014275442749609568,
+        "mean_heldout_prediction_error_rate": 0.01347943048370885,
+        "mean_primary_population_relative_error": 0.015427340786184022,
+        "mean_primary_heldout_prediction_error_rate": 0.014450209935007091,
+        "mean_repeat_violation_rate": 0.552575124429778,
+        "mean_capture_counts": {
+          "vendor_runtime": 642.9375,
+          "user_wallet": 748.3625,
+          "tool_outcome": 692.4625
+        }
+      },
+      "correlated_capture": {
+        "mean_ground_truth_population": 1104.4875,
+        "mean_observed_union_all": 984.975,
+        "mean_true_dark_matter_ratio_all": 0.10819960082973326,
+        "mean_pair_population_relative_error": 0.10358165380827278,
+        "mean_heldout_prediction_error_rate": 0.15440421076136243,
+        "mean_primary_population_relative_error": 0.2820627557716503,
+        "mean_primary_heldout_prediction_error_rate": 0.2786623593967276,
+        "mean_repeat_violation_rate": 0.552575124429778,
+        "mean_capture_counts": {
+          "vendor_runtime": 641.3375,
+          "user_wallet": 753.475,
+          "tool_outcome": 692.4625
+        }
+      },
+      "orthogonal_low_capture": {
+        "mean_ground_truth_population": 1104.4875,
+        "mean_observed_union_all": 797.1,
+        "mean_true_dark_matter_ratio_all": 0.2783221924304588,
+        "mean_pair_population_relative_error": 0.044449446393236516,
+        "mean_heldout_prediction_error_rate": 0.03023120566593614,
+        "mean_primary_population_relative_error": 0.04745153427877624,
+        "mean_primary_heldout_prediction_error_rate": 0.031322003026634605,
+        "mean_repeat_violation_rate": 0.552575124429778,
+        "mean_capture_counts": {
+          "vendor_runtime": 353.4625,
+          "user_wallet": 412.825,
+          "tool_outcome": 381.9625
+        }
+      },
+      "orthogonal_optional": {
+        "mean_ground_truth_population": 432.3,
+        "mean_observed_union_all": 411.0625,
+        "mean_true_dark_matter_ratio_all": 0.048994011807075515,
+        "mean_pair_population_relative_error": 0.02168697523248523,
+        "mean_heldout_prediction_error_rate": 0.020729315984649183,
+        "mean_primary_population_relative_error": 0.01996828459367696,
+        "mean_primary_heldout_prediction_error_rate": 0.01960685311621106,
+        "mean_repeat_violation_rate": 0.200335666089276,
+        "mean_capture_counts": {
+          "vendor_runtime": 250.4,
+          "user_wallet": 293.6,
+          "tool_outcome": 272.1125
+        }
+      },
+      "orthogonal_enforced": {
+        "mean_ground_truth_population": 316.4,
+        "mean_observed_union_all": 300.875,
+        "mean_true_dark_matter_ratio_all": 0.04901242989091131,
+        "mean_pair_population_relative_error": 0.027104614011972485,
+        "mean_heldout_prediction_error_rate": 0.025866576731795668,
+        "mean_primary_population_relative_error": 0.025990281417708015,
+        "mean_primary_heldout_prediction_error_rate": 0.02428446322869229,
+        "mean_repeat_violation_rate": 0.13959804591381117,
+        "mean_capture_counts": {
+          "vendor_runtime": 183.7125,
+          "user_wallet": 214.4875,
+          "tool_outcome": 199.6625
+        }
+      }
+    }
+  },
+  "forgery_tests": {
+    "history_resealed_summary_metric": "caught:metric_recompute_mismatch",
+    "taphonomy_resealed_summary_metric": "caught:taphonomy_summary_recompute_mismatch",
+    "taphonomy_resealed_chapman_metric": "caught:chapman_recompute_mismatch"
+  },
+  "security_boundary": "Semantic recomputation detects inconsistent resealed stories. A writer who forges all lower-level records can still create a self-consistent false history; external authenticity requires independent custody or signatures.",
+  "offline_install_command": "python -m pip install -e . --no-deps --no-build-isolation",
+  "root_ready": true,
+  "wrapper_folder": false
+}

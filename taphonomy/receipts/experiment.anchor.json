@@ -1,0 +1,11 @@
+{
+  "anchor_hash": "2aefd5368f05df511c6e4e581417f0be3b8890a47a1fb5a34eb84ffec9b23adf",
+  "anchor_id": "17ba0256-ef64-41aa-a0f0-8b0d68c7b711",
+  "chain_digest": "435b942181c1d940d35694a42408e91d73bb341e71e6224c65c87fba82e8a62d",
+  "created_at": 1783787249.600043,
+  "expected_count": 3,
+  "expected_last_hash": "6c458f0ea9f7d57b0c4682aa805cb36e6fd8a7702012806be33d69fe7089d738",
+  "receipt_path": "/workspace/scratch/4d95a90e4eac/v031_work/.causal-taphonomy-staging-0uutemka/receipts/experiment.jsonl",
+  "schema": "openline.receipt_anchor.v0.1",
+  "security_boundary": "Unsigned local checkpoint. Completeness depends on retention outside the receipt writer's unilateral control."
+}

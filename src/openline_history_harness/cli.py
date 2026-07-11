@@ -9,6 +9,7 @@ from .evidence import verify_evidence_bundle
 from .experiment import ExperimentConfig
 from .pipeline import run_pipeline
 from .schemas import GateFailureMode
+from .taphonomy import TaphonomyConfig, run_taphonomy_pipeline
 
 
 def main(argv=None) -> int:
@@ -73,21 +74,61 @@ def main(argv=None) -> int:
     verify.add_argument("--root", default=".")
     verify.add_argument(
         "--receipts",
-        default=None,
-        help=(
-            "Receipt path. Defaults to "
-            "<root>/receipts/experiment.jsonl."
-        ),
+        default="receipts/experiment.jsonl",
     )
     verify.add_argument(
         "--anchor",
-        default=None,
-        help=(
-            "Anchor path. Defaults to "
-            "<root>/receipts/experiment.anchor.json."
-        ),
+        default="receipts/experiment.anchor.json",
     )
     verify.add_argument("--source-root", default=None)
+
+    taphonomy = sub.add_parser("run-taphonomy")
+    taphonomy.add_argument("--seeds", type=int, default=80)
+    taphonomy.add_argument("--opportunities", type=int, default=2000)
+    taphonomy.add_argument("--systems", type=int, default=50)
+    taphonomy.add_argument("--seed", type=int, default=20260711)
+    taphonomy.add_argument(
+        "--base-violation-probability",
+        type=float,
+        default=0.55,
+    )
+    taphonomy.add_argument(
+        "--protected-recurrence-multiplier",
+        type=float,
+        default=0.25,
+    )
+    taphonomy.add_argument(
+        "--optional-uptake-probability",
+        type=float,
+        default=0.25,
+    )
+    taphonomy.add_argument(
+        "--correlated-fraction",
+        type=float,
+        default=0.85,
+    )
+    taphonomy.add_argument(
+        "--low-capture-scale",
+        type=float,
+        default=0.55,
+    )
+    taphonomy.add_argument(
+        "--output-root",
+        default="taphonomy",
+    )
+    taphonomy.add_argument("--source-root", default=None)
+
+    verify_taphonomy = sub.add_parser("verify-taphonomy")
+    verify_taphonomy.add_argument("--root", default="taphonomy")
+    verify_taphonomy.add_argument(
+        "--receipts",
+        default="receipts/experiment.jsonl",
+    )
+    verify_taphonomy.add_argument(
+        "--anchor",
+        default="receipts/experiment.anchor.json",
+    )
+    verify_taphonomy.add_argument("--source-root", default=None)
 
     args = parser.parse_args(argv)
 
@@ -121,21 +162,40 @@ def main(argv=None) -> int:
         print(json.dumps(result, indent=2))
         return 0
 
-    root = Path(args.root)
-    receipt_path = (
-        Path(args.receipts)
-        if args.receipts is not None
-        else Path("receipts/experiment.jsonl")
-    )
-    anchor_path = (
-        Path(args.anchor)
-        if args.anchor is not None
-        else Path("receipts/experiment.anchor.json")
-    )
+    if args.command == "run-taphonomy":
+        try:
+            config = TaphonomyConfig(
+                seeds=args.seeds,
+                opportunities=args.opportunities,
+                systems=args.systems,
+                seed=args.seed,
+                base_violation_probability=(
+                    args.base_violation_probability
+                ),
+                protected_recurrence_multiplier=(
+                    args.protected_recurrence_multiplier
+                ),
+                optional_uptake_probability=(
+                    args.optional_uptake_probability
+                ),
+                correlated_fraction=args.correlated_fraction,
+                low_capture_scale=args.low_capture_scale,
+            )
+            result = run_taphonomy_pipeline(
+                Path(args.output_root),
+                config=config,
+                source_root=args.source_root,
+            )
+        except (ValueError, RuntimeError) as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 2
+        print(json.dumps(result, indent=2))
+        return 0
+
     result = verify_evidence_bundle(
-        root=root,
-        receipt_path=receipt_path,
-        anchor_path=anchor_path,
+        root=args.root,
+        receipt_path=args.receipts,
+        anchor_path=args.anchor,
         source_root=args.source_root,
     )
     print(json.dumps(result, indent=2))

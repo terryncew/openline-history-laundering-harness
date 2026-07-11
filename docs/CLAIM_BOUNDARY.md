@@ -2,28 +2,46 @@
 
 ## Supported
 
-v0.2.4 can estimate, inside a seeded toy world, how volatile memory, reset, record persistence, deletion, optional uptake, enforced uptake, bypass resistance, gate failure, and environment scoping affect recurrence.
-
-It reports two distinct objects:
+v0.3.1 can estimate, inside seeded toy worlds, how the original recurrence
+mechanisms behave and how independent receipt overlaps recover a hidden event
+population:
 
 ```text
-observed recurrence paths
-action-changing counterfactual causes
+volatile memory
+real reset
+durable record persistence
+record deletion
+optional uptake
+enforced gate uptake
+explicit bypass resistance
+FAIL_OPEN and FAIL_CLOSED behavior
+environment scoping
 ```
 
-It also binds outputs to the executing package and source checkout, when present, then semantically recomputes the reported metrics from the episode records.
+It separates observational recurrence paths from action-changing
+counterfactual causes. It also binds reported outputs to the executing package
+and source checkout, publishes atomically, and recomputes claims from bound
+lower-level records.
 
 ## Unsupported
 
-It does not prove general AI learning, production security, cryptographic identity, external immutability of a local unsigned anchor, a biological theory of agency, or regulatory compliance.
+It does not prove:
 
-The causal labels are causal only inside the stated toy world and intervention definitions. They are not claims about real institutions or models.
+```text
+general AI learning
+production security
+cryptographic identity
+that a local unsigned anchor is externally immutable
+a biological theory of agency
+regulatory compliance
+```
 
 ## Language
 
 Say:
 
-> A source-bound stochastic benchmark with path labels and action-changing counterfactual attribution.
+> A source-bound stochastic benchmark with path labels, action-changing
+> counterfactual attribution, and schema-specific semantic recomputation.
 
 Avoid:
 

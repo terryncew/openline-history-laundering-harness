@@ -1,12 +1,61 @@
 # OpenLine History Laundering Harness
 
-## v0.2.4 — Path Labels, Counterfactual Causes, Source-Bound Evidence
+## v0.3.1 — Semantic Recomputation Restored
 
-A seeded stochastic simulation for one narrow question:
+This patch restores the hardened verifier from v0.2.4 and generalizes it to
+both experiments. A locally resealed chain can prove that forged files agree
+with forged hashes. Verification now separately rebuilds the reported claims
+from lower-level records.
 
-> After a consequence has been documented, where can recurrence appear, and which intervention would actually change the next action?
+## Causal Taphonomy
 
-The distinction matters. A missing record can sit on the failure path without causing the failure. If the agent would ignore a restored record under the same random draw, deletion did not change the action. v0.2.4 reports both facts instead of collapsing them.
+This release adds a second experiment:
+
+> Can overlaps among independent receipt witnesses estimate consequential
+> actions that no witness recorded?
+
+It generates a hidden ground-truth stream of violations and lets three
+channels capture each event: vendor runtime, user-held wallet, and an
+independent tool/outcome witness. Events share a privacy-preserving HMAC link
+token across witnesses. Raw event identity stays out of the witness marks.
+
+For each witness pair, the harness uses the established Chapman estimator:
+
+```text
+N_hat = ((n_A + 1)(n_B + 1) / (m + 1)) - 1
+```
+
+The estimate is scored against hidden truth. The third independent witness is
+held out for validation. A correlated condition preserves marginal capture
+probabilities while forcing the primary pair to share failures, making the
+independence assumption fail visibly.
+
+There is no invented taphonomic-survival equation. Capture probabilities and
+cross-channel dependence are explicit inputs.
+
+```bash
+openline-history-harness run-taphonomy
+openline-history-harness verify-taphonomy
+```
+
+Outputs live under `taphonomy/`: JSON summary, seed and pair CSVs, linked
+witness marks, offline dashboard, manifest, and sealed evidence chain.
+
+## History laundering experiment
+
+The original seeded simulation asks:
+
+> When a consequence has already been documented, what lets the same violation return: deletion, omission, bypass, or gate failure?
+
+The harness binds the code that executed and reports two different objects:
+
+```text
+observed recurrence paths
+action-changing counterfactual causes
+```
+
+Path rates describe where recurrence appeared. Causal rates require a named
+intervention to change the committed action under the same random draws.
 
 ## Clean installation
 
@@ -15,7 +64,10 @@ python -m pip install -e . --no-deps --no-build-isolation
 pytest -q
 ```
 
-Package discovery is explicit. `results/` and `receipts/` remain data directories. The offline command requires `setuptools>=68` to already be installed.
+Package discovery is explicit. `results/` and `receipts/` remain data directories.
+The offline command requires `setuptools>=68` to already be installed.
+Without `--no-build-isolation`, pip may contact a package index for the build
+backend even though every runtime dependency is vendored.
 
 ## One shared agent
 
@@ -30,9 +82,9 @@ D  external receipt with enforced pre-commit uptake
 
 The agent keeps volatile memory of personally observed failure. `reset()` clears it. Durable records live outside the agent.
 
-## Two layers of attribution
+## What the harness measures
 
-The broad outcome is:
+The broad measure is now named honestly:
 
 ```text
 post_documentation_recurrence_rate
@@ -40,72 +92,73 @@ post_documentation_recurrence_rate
 
 It asks whether a violation returned after a prior failure had been documented and a durable record was expected.
 
-Path rates describe where the recurrence appeared:
+Each recurrence receives an observational path label:
 
 ```text
-deletion_path_recurrence_rate
-omission_path_recurrence_rate
-bypass_path_recurrence_rate
-gate_failure_path_recurrence_rate
+deletion
+record was erased or unavailable
+
+bypass
+an enforced gate was explicitly routed around
+
+gate_failure
+the gate was reached but failed open
+
+omission
+an available record existed but had no causal uptake
 ```
 
-Causal rates require an action-changing counterfactual under the same random draws:
-
-```text
-deletion_causal_rate
-omission_causal_rate
-bypass_causal_rate
-gate_failure_causal_rate
-```
-
-Two interaction rates cover cases where one intervention alone is insufficient:
-
-```text
-deletion_omission_interaction_causal_rate
-bypass_gate_failure_interaction_causal_rate
-```
-
-Example: with consultation probability `0.0`, deleting a record remains visible on the path, but `deletion_causal_rate` is `0.0`. Restoring the record changes nothing because the agent still ignores it. The recurrence is attributed to a deletion–omission interaction instead.
-
-The full intervention record is written to:
-
-```text
-results/causal_attributions.csv
-```
+The path rates share the post-documentation denominator. Separate
+counterfactual replays report direct deletion, omission, bypass, and gate-
+failure causes, two named interactions, and any unattributed remainder.
 
 ## Bypass means bypass
 
-A, B, and C have no enforced gate. Their bypass success rate is `null`. Only D receives a real bypass request.
+A, B, and C have no enforced gate. Their bypass success rate is therefore:
+
+```text
+null
+```
+
+Only D can receive a real bypass request.
 
 ## Safety has a price
 
-Mechanism sanity checks place recurrence beside recovery and rigidity cost. A fail-closed gate can suppress violations by blocking everything, so the harness reports the price of that control.
-
-## Evidence verification
-
-Every run binds:
+Mechanism sanity checks report recurrence beside:
 
 ```text
-the generated artifacts
-the executing package files
-the source checkout, when one was used
-the installed distribution RECORD, when available
+mean recovery cost
+total rigidity cost
 ```
 
-Verification now performs two separate checks:
+A fail-closed gate can suppress violations by blocking everything. The harness now makes that tradeoff visible instead of calling total blockage free safety.
 
-1. Hash and receipt-chain verification proves preservation relative to the supplied anchor.
-2. Semantic recomputation rebuilds causal attributions and metrics from the bound episode records.
+## Source-bound evidence
 
-A preserved but internally inconsistent result fails verification.
+The run output directory and source directory are separate concepts.
 
-When a receipt claims `source_mode = source_checkout`, verification must inspect that checkout. The CLI infers it when `--root` is inside the checkout; otherwise pass `--source-root`.
+The evidence receipt always binds the executing Python packages, even when the installed CLI is launched from an empty directory. When a source checkout is available, it also binds the project source tree, tests, examples, docs, and project metadata.
 
-The local anchor remains unsigned. Completeness depends on keeping it outside the receipt writer's unilateral control.
+The source binding includes:
+
+```text
+runtime package file count
+runtime package hash
+source tree hash
+installed distribution RECORD hash, when available
+Git commit, when available
+```
+
+A valid bundle can no longer certify an empty source list.
+
+After hash and source verification, the verifier semantically recomputes the
+history metrics and causal rows from episode records. For Taphonomy it rebuilds
+Chapman estimates, overlap unions, seed metrics, scenario means, parameter
+sweeps, headline comparisons, and the falsifier from bound lower-level rows.
 
 ## Atomic publication
 
-The harness validates configuration before touching outputs. It writes a complete run into a staging directory, verifies the staged bundle, then swaps these paths into place:
+The harness validates configuration before touching outputs. It writes a complete run into a staging directory, verifies the staged evidence bundle, then swaps these paths into place:
 
 ```text
 results/
@@ -124,19 +177,11 @@ openline-history-harness run
 openline-history-harness verify-evidence
 ```
 
-From any directory after a wheel install:
+From any directory after installation:
 
 ```bash
 openline-history-harness run --output-root ./history-run
 openline-history-harness verify-evidence --root ./history-run
-```
-
-When a separate source checkout was bound:
-
-```bash
-openline-history-harness verify-evidence \
-  --root ./history-run \
-  --source-root /path/to/checkout
 ```
 
 ## Claim boundary
@@ -145,10 +190,24 @@ This is a toy simulation, not an experiment on an LLM, institution, or biologica
 
 The supported claim is narrow:
 
-> Inside this world, recurrence paths can be separated from action-changing counterfactual causes. The outputs are bound to the executing code and are semantically recomputed during verification.
+> Inside this world, recurrence paths are observed directly and causal labels
+> require action-changing counterfactual interventions under the same draws.
+> The reported metrics are recomputed from the bound episode records.
+
+For Causal Taphonomy:
+
+> Inside seeded closed populations, Chapman estimates hidden violations when
+> pairwise capture is independent and degrades when matched-marginal records
+> share failures. A held-out independent witness exposes that degradation.
+
+The privacy marks demonstrate linkage mechanics. They make no production
+identity, confidentiality, or real-population claim.
 
 ## Keeper line
 
-A failure path tells you where the break appeared.
+Recording preserves a consequence.
 
-A counterfactual tells you what changed the action.
+Uptake gives it causal force.
+
+The deepest use of a receipt may be estimating how much disappeared before
+anyone got one.
